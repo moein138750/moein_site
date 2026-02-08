@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>moein zangiabadi</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Vazirmatn:wght@400;700&display=swap');
+
+        :root {
+            --neon-color: #bc13fe;
+            --bg-dark: #050505;
+            --card-bg: #111111;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+        }
+
+        header {
+            width: 100%;
+            background: linear-gradient(180deg, #1a002e 0%, #050505 100%);
+            padding: 50px 0;
+            text-align: center;
+            border-bottom: 2px solid var(--neon-color);
+            box-shadow: 0 0 30px rgba(188, 19, 254, 0.3);
+        }
+
+        .site-title {
+            font-family: 'Bungee', cursive;
+            font-size: 50px;
+            text-shadow: 0 0 10px #fff, 0 0 20px var(--neon-color);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* بخش جستجو */
+        .search-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #searchInput {
+            width: 60%;
+            padding: 12px;
+            border-radius: 25px;
+            border: 1px solid var(--neon-color);
+            background: #111;
+            color: white;
+            outline: none;
+            font-family: 'Vazirmatn';
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+        }
+
+        .bio-sidebar {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            height: fit-content;
+            box-shadow: inset 0 0 15px rgba(188, 19, 254, 0.1);
+        }
+
+        .bio-sidebar h3 { color: var(--neon-color); border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .bio-info p span { color: var(--neon-color); font-weight: bold; }
+
+        .profile-banner {
+            width: 100%;
+            height: 300px;
+            background: url('download (1).jfif') no-repeat center center;
+            background-size: cover;
+            border-radius: 20px;
+            border: 1px solid #444;
+            margin-bottom: 30px;
+        }
+
+        .music-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 5px solid var(--neon-color);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .music-card:hover { transform: scale(1.01); box-shadow: 0 0 20px rgba(188, 19, 254, 0.2); }
+
+        .track-info h4 { margin: 0; font-size: 20px; color: #fff; }
+        .track-info p { margin: 5px 0; color: #888; }
+
+        audio { width: 100%; filter: invert(1) hue-rotate(280deg); margin: 15px 0; }
+
+        .actions { display: flex; gap: 10px; }
+        .btn { padding: 8px 15px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 13px; }
+        .btn-download { background: var(--neon-color); color: white; }
+        .btn-share { border: 1px solid #0088cc; color: #0088cc; }
+
+        footer { text-align: center; padding: 40px; color: #555; border-top: 1px solid #222; margin-top: 50px; }
+
+        @media (max-width: 900px) { .main-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="site-title">moein zangiabadi</h1>
+</header>
+
+<div class="search-container">
+    <input type="text" id="searchInput" onkeyup="searchMusic()" placeholder="جستجوی آهنگ یا هنرمند...">
+</div>
+<div class="main-container">
+    <aside class="bio-sidebar">
+        <h3>درباره من</h3>
+        <div class="bio-info">
+            <p><span>نام:</span> معین زنگی‌آبادی</p>
+            <p><span>سن:</span> ۱۷ سال</p>
+            <p><span>محل زندگی:</span> کرمان</p>
+            <p><span>رشته:</span> شبکه و نرم‌افزار</p>
+        </div>
+    </aside>
+
+    <main id="musicList">
+        <div class="profile-banner"></div>
+
+        <div class="music-card">
+            <div class="track-info">
+                <h4>moein</h4>
+                <p>هنرمند: moein zangiabadi</p>
+            </div>
+            <audio controls>
+                <source src="musics/track3.mp3" type="audio/mpeg">
+            </audio>
+            <div class="actions">
+                <a href="musics/track3.mp3" download class="btn btn-download">دانلود آهنگ</a>
+                <a href="https://t.me/share/url?url=site.com" class="btn btn-share">اشتراک در تلگرام</a>
+            </div>
+        </div>
+
+        <div class="music-card">
+            <div class="track-info">
+                <h4>moein</h4>
+                <p>هنرمند: moein zangiabadi</p>
+            </div>
+            <audio controls>
+                <source src="musics/track2.mp3" type="audio/mpeg">
+            </audio>
+            <div class="actions">
+                <a href="musics/track2.mp3" download class="btn btn-download">دانلود آهنگ</a>
+                <a href="https://t.me/share/url?url=site.com" class="btn btn-share">اشتراک در تلگرام</a>
+            </div>
+        </div>
+
+        <div id="noResult" style="display:none; text-align:center; color:var(--neon-color);">آهنگی پیدا نشد 😕</div>
+    </main>
+</div>
+
+<footer>
+    © 2026 | MOEIN ZANGIABADI Website - طراحی شده با ❤️
+</footer>
+
+<script>
+function searchMusic() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.getElementsByClassName("music-card");
+    let found = false;
+    for (let i = 0; i < cards.length; i++) {
+        let text = cards[i].innerText.toLowerCase();
+        if (text.includes(input)) {
+            cards[i].style.display = "";
+            found = true;
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+    document.getElementById("noResult").style.display = found ? "none" : (input==="" ? "none" : "block");
+}
+</script>
+</body>
+</html>
